@@ -8,7 +8,7 @@ services:
     container_name: email_tester_api
     restart: unless-stopped
     ports:
-      - "8000:8000"
+      - "8002:8000"
     env_file:
       - .env
     environment:
@@ -48,7 +48,7 @@ services:
     user: "999:999"
     command: redis-server --save "" --appendonly no --maxmemory ${REDIS_MAXMEMORY:-256mb} --maxmemory-policy allkeys-lru
     ports:
-      - "6379:6379"
+      - "6381:6379"
     deploy:
       resources:
         limits:
